@@ -1,548 +1,437 @@
 <!DOCTYPE html>
-<html lang="pt" data-theme="light">
+<html lang="pt-BR" data-mode="light">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Caio Sabino - CV Bilingual & Interactive</title>
-    <style>
-        :root {
-            --bg-body: #e2e8f0;
-            --bg-page: #ffffff;
-            --text-main: #334155;
-            --header-bg: #0f172a;
-            --header-text: #ffffff;
-            --header-sub: #38bdf8;
-            --contacts-text: #cbd5e1;
-            --section-border: #38bdf8;
-            --section-title: #0f172a;
-            --summary-text: #475569;
-            --job-title: #1e293b;
-            --job-date: #0284c7;
-            --job-company: #64748b;
-            --job-bullets: #475569;
-            --sidebar-bg: #f8fafc;
-            --sidebar-border: #e2e8f0;
-            --skill-bg: #e0f2fe;
-            --skill-color: #0369a1;
-            --skill-border: #bae6fd;
-            --ui-controls-bg: rgba(15, 23, 42, 0.85);
-            --ui-controls-color: #cbd5e1;
-        }
-
-        [data-theme="dark"] {
-            --bg-body: #090d16;
-            --bg-page: #0f172a;
-            --text-main: #cbd5e1;
-            --header-bg: #1e293b;
-            --header-text: #f8fafc;
-            --header-sub: #38bdf8;
-            --contacts-text: #94a3b8;
-            --section-border: #38bdf8;
-            --section-title: #f8fafc;
-            --summary-text: #94a3b8;
-            --job-title: #f1f5f9;
-            --job-date: #38bdf8;
-            --job-company: #94a3b8;
-            --job-bullets: #cbd5e1;
-            --sidebar-bg: #111827;
-            --sidebar-border: #1f2937;
-            --skill-bg: #1e3a8a;
-            --skill-color: #93c5fd;
-            --skill-border: #2563eb;
-            --ui-controls-bg: rgba(30, 41, 59, 0.9);
-            --ui-controls-color: #f8fafc;
-        }
-
-        @page { size: A4; margin: 0; }
-        body { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; color: var(--text-main); margin: 0; padding: 0; line-height: 1.5; font-size: 10pt; background-color: var(--bg-body); transition: background-color 0.3s ease, color 0.3s ease; }
-        .page { width: 210mm; min-height: 297mm; margin: 0 auto; background: var(--bg-page); box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; position: relative; transition: background 0.3s ease; }
-        
-        /* Floating UI Controls Toolbar */
-        .ui-controls { position: fixed; top: 25px; right: 40px; z-index: 100; display: flex; gap: 8px; background: var(--ui-controls-bg); border-radius: 24px; padding: 5px; box-shadow: 0 4px 6px rgba(0,0,0,0.2); backdrop-filter: blur(4px); }
-        .ui-btn { background: transparent; border: none; color: var(--ui-controls-color); padding: 6px 12px; border-radius: 16px; font-size: 9pt; font-weight: 700; cursor: pointer; transition: all 0.3s ease; display: flex; align-items: center; gap: 4px; }
-        .ui-btn.active { background: #38bdf8; color: #0f172a; box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
-        .ui-btn:hover { background: rgba(56, 189, 248, 0.3); }
-
-        /* Header Area */
-        .header { background-color: var(--header-bg); color: var(--header-text); padding: 40px 180px 30px 50px; position: relative; transition: background-color 0.3s ease; }
-        .header h1 { margin: 0; font-size: 26pt; font-weight: 700; color: var(--header-text); letter-spacing: 1px; text-transform: uppercase; }
-        .header h2 { margin: 6px 0 16px 0; font-size: 13.5pt; font-weight: 400; color: var(--header-sub); letter-spacing: 0.5px; }
-        .contacts { font-size: 9.5pt; color: var(--contacts-text); display: flex; flex-wrap: wrap; gap: 15px 25px; }
-        .contact-item { display: flex; align-items: center; }
-        .contact-icon { color: #38bdf8; margin-right: 6px; font-weight: bold; font-size: 11pt; }
-        
-        /* Main Layout */
-        .resume-body { display: flex; flex: 1; }
-        .col-main { width: 66%; padding: 35px 40px 35px 50px; box-sizing: border-box; }
-        .col-side { width: 34%; padding: 35px 50px 35px 30px; background-color: var(--sidebar-bg); border-left: 1px solid var(--sidebar-border); box-sizing: border-box; transition: background-color 0.3s ease, border-color 0.3s ease; }
-        
-        /* Typography & Headings */
-        h3.section-title { font-size: 12pt; color: var(--section-title); text-transform: uppercase; letter-spacing: 1px; border-bottom: 2px solid var(--section-border); padding-bottom: 6px; margin-top: 0; margin-bottom: 16px; font-weight: 700; transition: color 0.3s ease; }
-        .col-side h3.section-title { border-bottom-color: var(--contacts-text); font-size: 11pt; }
-        p.summary-text { margin-top: 0; margin-bottom: 0; text-align: justify; color: var(--summary-text); line-height: 1.6; font-size: 9.5pt; }
-        
-        /* Experience Section */
-        .job { margin-bottom: 22px; page-break-inside: avoid; }
-        .job-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 2px; }
-        .job-title { font-weight: 700; font-size: 10.5pt; color: var(--job-title); }
-        .job-date { font-size: 9pt; color: var(--job-date); font-weight: 700; }
-        .job-company { font-size: 9.5pt; font-style: italic; color: var(--job-company); margin-bottom: 6px; font-weight: 500; }
-        .job ul { margin: 0; padding-left: 16px; color: var(--job-bullets); }
-        .job li { margin-bottom: 5px; text-align: justify; line-height: 1.45; font-size: 9.5pt; }
-        
-        /* Projects Section */
-        .project-list { margin: 0; padding-left: 16px; color: var(--job-bullets); }
-        .project-list li { margin-bottom: 10px; text-align: justify; line-height: 1.45; font-size: 9.5pt; }
-        .project-list strong { color: var(--job-title); }
-        
-        /* Sidebar Elements */
-        .side-section { margin-bottom: 30px; page-break-inside: avoid; }
-        
-        /* Skills Tags */
-        .skills-container { display: flex; flex-wrap: wrap; gap: 7px; }
-        .skill-tag { background-color: var(--skill-bg); color: var(--skill-color); padding: 4px 10px; border-radius: 12px; font-size: 8pt; font-weight: 700; border: 1px solid var(--skill-border); transition: all 0.3s ease; }
-        
-        /* Education & Certs */
-        .edu-item, .cert-item { margin-bottom: 14px; page-break-inside: avoid; }
-        .edu-title, .cert-title { font-weight: 700; font-size: 9.5pt; color: var(--job-title); margin-bottom: 3px; line-height: 1.3; }
-        .edu-sub, .cert-date { font-size: 8.5pt; color: var(--job-company); line-height: 1.3; }
-        
-        /* Extra (Languages/Profile) */
-        .extra-text { font-size: 9pt; color: var(--job-bullets); line-height: 1.5; text-align: justify; }
-        .extra-text strong { color: var(--job-title); display: block; margin-top: 12px; font-size: 9.5pt; text-transform: uppercase; letter-spacing: 0.5px; }
-        .extra-text strong:first-child { margin-top: 0; }
-
-        /* AI Assistant Widget */
-        #ai-chat-btn { position: fixed; bottom: 20px; right: 20px; background: #0284c7; color: white; border: none; border-radius: 50%; width: 60px; height: 60px; font-size: 24px; cursor: pointer; box-shadow: 0 4px 6px rgba(0,0,0,0.1); z-index: 1000; display: flex; align-items: center; justify-content: center; transition: transform 0.3s; }
-        #ai-chat-btn:hover { transform: scale(1.1); }
-        #ai-chat-window { position: fixed; bottom: 90px; right: 20px; width: 350px; height: 450px; background: white; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.2); display: none; flex-direction: column; z-index: 1000; overflow: hidden; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; border: 1px solid #e2e8f0; }
-        #ai-chat-header { background: #0f172a; color: white; padding: 15px; font-weight: bold; display: flex; justify-content: space-between; align-items: center; }
-        #ai-chat-close { background: none; border: none; color: white; cursor: pointer; font-size: 16px; }
-        #ai-chat-messages { flex: 1; padding: 15px; overflow-y: auto; background: #f8fafc; display: flex; flex-direction: column; gap: 10px; scroll-behavior: smooth; }
-        .chat-msg { padding: 10px 15px; border-radius: 15px; max-width: 85%; font-size: 9.5pt; line-height: 1.4; word-wrap: break-word; color: #334155; }
-        .msg-ai { background: #e0f2fe; color: #0369a1; align-self: flex-start; border-bottom-left-radius: 0; }
-        .msg-user { background: #0f172a; color: white; align-self: flex-end; border-bottom-right-radius: 0; }
-        #ai-chat-input-area { display: flex; padding: 10px; background: white; border-top: 1px solid #e2e8f0; }
-        #ai-chat-input { flex: 1; padding: 10px; border: 1px solid #cbd5e1; border-radius: 20px; outline: none; font-size: 9.5pt; color: #334155; }
-        #ai-chat-send { background: #0284c7; color: white; border: none; border-radius: 50%; width: 36px; height: 36px; margin-left: 10px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
-        .typing-indicator { font-style: italic; color: #64748b; font-size: 8.5pt; align-self: flex-start; margin-left: 5px; display: none; padding-bottom: 5px; }
-
-        @media print {
-            body { background-color: #fff !important; color: #334155 !important; }
-            .page { width: 100%; min-height: auto; margin: 0; box-shadow: none; background: #fff !important; }
-            .col-side { border-left: 1px solid #e2e8f0 !important; background-color: #f8fafc !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-            .header { background-color: #0f172a !important; color: #f8fafc !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-            .skill-tag { background-color: #e0f2fe !important; color: #0369a1 !important; border-color: #bae6fd !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-            .ui-controls, #ai-chat-btn, #ai-chat-window { display: none !important; }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Caio Sabino, desenvolvedor OutSystems e IA</title>
+  <meta name="description" content="Caio Kellermann Sabino, desenvolvedor OutSystems (ODC e O11) que constrói apps e automações com o Claude Code. Projetos, experiência e currículo em PDF e DOCX.">
+  <meta property="og:title" content="Caio Sabino, desenvolvedor OutSystems e IA">
+  <meta property="og:description" content="Desenvolvedor OutSystems certificado. Apps mobile e automações construídos com o Claude Code.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://caioks.github.io/">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <meta name="theme-color" content="#f8f4ec">
+  <script>
+    (function () {
+      var m = localStorage.getItem("theme");
+      if (m === "light" || m === "dark") document.documentElement.dataset.mode = m;
+      var l = localStorage.getItem("lang") || ((navigator.language || "pt").toLowerCase().indexOf("pt") === 0 ? "pt" : "en");
+      document.documentElement.lang = l === "en" ? "en" : "pt-BR";
+      document.documentElement.classList.add("js");
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/theme.css">
 </head>
 <body>
-    <div class="page">
-        <!-- Interactive Controls Bar -->
-        <div class="ui-controls">
-            <button class="ui-btn active" id="btn-pt" onclick="switchLang('pt')">PT</button>
-            <button class="ui-btn" id="btn-en" onclick="switchLang('en')">EN</button>
-            <span style="color: #64748b; align-self: center;">|</span>
-            <button class="ui-btn" id="btn-theme" onclick="toggleTheme()" title="Alternar Tema">🌙</button>
-            <span style="color: #64748b; align-self: center;">|</span>
-            <button class="ui-btn" onclick="downloadPDF()" title="Baixar PDF">📥 PDF</button>
-            <button class="ui-btn" onclick="downloadDOCX()" title="Baixar DOCX">📄 DOCX</button>
+  <a class="skip" href="#main">Pular para o conteúdo</a>
+
+  <header class="nav proof" id="nav">
+    <div class="container nav-in">
+      <a class="wordmark" href="#top" data-i18n-aria="nav.home" aria-label="Caio Sabino, início">Caio Sabino</a>
+      <nav class="nav-links" id="navLinks" aria-label="Seções">
+        <a href="#outsystems" data-i18n="nav.os">OutSystems</a>
+        <a href="#ai" data-i18n="nav.ai">IA</a>
+        <a href="#experience" data-i18n="nav.exp">Carreira</a>
+        <a href="#contact" data-i18n="nav.contact">Contato</a>
+      </nav>
+      <button type="button" class="ask-pill" data-open-chat>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+        <span data-i18n="nav.ask">Pergunte sobre meu trabalho</span>
+        <kbd>/</kbd>
+      </button>
+      <div class="nav-tools">
+        <button type="button" class="tool" id="langBtn"><span data-i18n="lang.switch">Read in English</span></button>
+        <button type="button" class="tool tool-icon" id="themeBtn" aria-label="Alternar tema">
+          <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13.5A8 8 0 1 1 10.5 4a6.5 6.5 0 0 0 9.5 9.5z"/></svg>
+        </button>
+        <div class="dl" id="dl">
+          <button type="button" class="tool" id="dlBtn" aria-haspopup="true" aria-expanded="false" aria-controls="dlMenu"><span data-i18n="cv.download">Currículo</span></button>
+          <div class="dl-menu" id="dlMenu" role="menu">
+            <button type="button" role="menuitem" data-export="pdf" data-i18n="cv.pdf">PDF, pronto para enviar</button>
+            <button type="button" role="menuitem" data-export="docx" data-i18n="cv.docx">DOCX, editável no Word</button>
+            <button type="button" role="menuitem" data-export="print" data-i18n="cv.print">Imprimir em A4</button>
+          </div>
         </div>
-
-        <div class="header">
-            <h1 id="txt-name">Caio Kellermann Sabino</h1>
-            <h2 id="txt-role">Especialista OutSystems | Desenvolvedor Web & Mobile</h2>
-            <div class="contacts">
-                <div class="contact-item"><span class="contact-icon">📍</span> <span id="txt-loc">São Paulo, SP, Brasil</span></div>
-                <div class="contact-item"><span class="contact-icon">📞</span> (11) 915115427</div>
-                <div class="contact-item"><span class="contact-icon">✉️</span> caioks@gmail.com</div>
-                <div class="contact-item"><span class="contact-icon">🔗</span> linkedin.com/in/caioks</div>
-            </div>
-        </div>
-        
-        <div class="resume-body">
-            <div class="col-main">
-                <h3 class="section-title" id="t-summary">Resumo Profissional</h3>
-                <div style="margin-bottom: 26px;">
-                    <p class="summary-text" id="txt-summary">Profissional certificado OutSystems (O11 e ODC) com mais de 5 anos de atuação direta no desenvolvimento de soluções corporativas de alto impacto. Especialista em arquitetar e entregar aplicações escaláveis. Foco na construção de ecossistemas integrados via APIs RESTful, otimização de banco de dados relacionais e adoção de práticas Ágeis (Scrum). Histórico comprovado de entregas orientadas a resultados, unindo estabilidade sistêmica a métricas de alta performance técnica e satisfação do cliente.</p>
-                </div>
-
-                <h3 class="section-title" id="t-exp">Experiência Profissional</h3>
-                
-                <div class="job">
-                    <div class="job-header">
-                        <span class="job-title" id="job1-title">Desenvolvedor OutSystems</span>
-                        <span class="job-date">Mai 2019 – Nov 2024</span>
-                    </div>
-                    <div class="job-company">Moxie Lead | Lisboa, Portugal</div>
-                    <ul id="job1-bullets">
-                        <li>Atuou no ciclo de vida completo de desenvolvimento (SDLC) para aplicações críticas, liderando projetos de plataformas globais que atingiram um índice de 95% de satisfação dos usuários.</li>
-                        <li>Otimizou estruturalmente as queries e o banco de dados (MySQL, Oracle), reduzindo o tempo de resposta das aplicações em 40% e elevando significativamente a fluidez da experiência do usuário.</li>
-                        <li>Implementou integrações complexas via APIs RESTful, garantindo comunicação segura e aumentando a estabilidade e eficiência na troca de dados legados em 30%.</li>
-                        <li>Engajou-se em ritos Ágeis (Scrum), reduzindo bugs em pós-produção através de testes rigorosos de componentes e entregas contínuas alinhadas aos requisitos de negócios.</li>
-                    </ul>
-                </div>
-
-                <div class="job">
-                    <div class="job-header">
-                        <span class="job-title">Quality Analyst</span>
-                        <span class="job-date">Out 2016 – Jan 2018</span>
-                    </div>
-                    <div class="job-company" id="job2-company">GoPro Tech Support | Lisboa, Portugal</div>
-                    <ul id="job2-bullets">
-                        <li>Liderou a implementação de auditorias de qualidade e loops de feedback contínuos, reduzindo a taxa de rechamada (call-back) em 25% e impulsionando a resolução no primeiro contato.</li>
-                    </ul>
-                </div>
-
-                <div class="job">
-                    <div class="job-header">
-                        <span class="job-title">Team Leader</span>
-                        <span class="job-date">Mar 2015 – Set 2016</span>
-                    </div>
-                    <div class="job-company">Netflix Tech Support | Lisboa, Portugal</div>
-                    <ul id="job3-bullets">
-                        <li>Gerenciou e liderou uma equipe técnica, monitorando KPIs e assegurando padrões de excelência operacional, mantendo a satisfação do cliente (CSAT) da equipe consistentemente acima de 90%.</li>
-                    </ul>
-                </div>
-
-                <h3 class="section-title" id="t-proj" style="margin-top: 25px;">Projetos de Destaque</h3>
-                <ul class="project-list" id="proj-list">
-                    <li><strong>Sistema Red Cross:</strong> Liderou o desenvolvimento ponta-a-ponta de uma plataforma unificada, desenhando a arquitetura de dados, lógicas de back-office e a interface voltada ao cliente final.</li>
-                    <li><strong>Automação de RH:</strong> Desenvolveu soluções mobile e web que automatizaram processos operacionais e de liderança, poupando mais de 100 horas mensais de esforço manual da equipe.</li>
-                    <li><strong>Plataforma Kings III:</strong> Entregou funcionalidades de alto valor agregado em ambientes reativos e mobile, corrigindo gargalos e elevando drasticamente a estabilidade operacional.</li>
-                </ul>
-            </div>
-            
-            <div class="col-side">
-                <div class="side-section">
-                    <h3 class="section-title" id="t-skills">Competências</h3>
-                    <div class="skills-container">
-                        <span class="skill-tag">OutSystems (O11 & ODC)</span>
-                        <span class="skill-tag" id="sk-tr">Traditional & Reactive</span>
-                        <span class="skill-tag" id="sk-mob">Mobile Apps</span>
-                        <span class="skill-tag">SQL (MySQL, Oracle)</span>
-                        <span class="skill-tag">REST APIs & SOAP</span>
-                        <span class="skill-tag" id="sk-arch">Arquitetura de Software</span>
-                        <span class="skill-tag" id="sk-opt">Otimização de DB</span>
-                        <span class="skill-tag">Agile / Scrum</span>
-                        <span class="skill-tag">Jira & CI/CD</span>
-                    </div>
-                </div>
-                
-                <div class="side-section">
-                    <h3 class="section-title" id="t-certs">Certificações</h3>
-                    <div class="cert-item">
-                        <div class="cert-title">Specialist Web Developer (O11)</div>
-                        <div class="cert-date">OutSystems | Set 2024</div>
-                    </div>
-                    <div class="cert-item">
-                        <div class="cert-title">Associate Developer (ODC)</div>
-                        <div class="cert-date">OutSystems | Abr 2024</div>
-                    </div>
-                    <div class="cert-item">
-                        <div class="cert-title">Associate Developer (O11)</div>
-                        <div class="cert-date">OutSystems | Ago 2021</div>
-                    </div>
-                    <div class="cert-item">
-                        <div class="cert-title">Associate Traditional Web Developer</div>
-                        <div class="cert-date">OutSystems | Jul 2020</div>
-                    </div>
-                </div>
-
-                <div class="side-section">
-                    <h3 class="section-title" id="t-edu">Formação</h3>
-                    <div class="edu-item">
-                        <div class="edu-title" id="edu-title">Bootcamp de Fullstack Development</div>
-                        <div class="edu-sub">Code for All (antiga Academia de Código)</div>
-                    </div>
-                </div>
-                
-                <div class="side-section">
-                    <h3 class="section-title" id="t-profile">Perfil & Idiomas</h3>
-                    <div class="extra-text" id="extra-content">
-                        <strong>Idiomas</strong>
-                        Português (Nativo)<br>Inglês (Fluente / C1)
-                        <strong>Perfil</strong>
-                        Focado em resolução analítica de problemas. Entusiasta de tecnologia, artes marciais e eventos culturais (organizador da batalha de rap Gigantes à Margem).
-                    </div>
-                </div>
-            </div>
-        </div>
+        <button type="button" class="tool tool-icon menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+        </button>
+      </div>
     </div>
+  </header>
 
-    <!-- AI Chatbot Floating Widget -->
-    <button id="ai-chat-btn" title="Fale com a IA assistente do Caio">💬</button>
-    <div id="ai-chat-window">
-        <div id="ai-chat-header">
-            <span id="chat-title-text">IA Recrutadora do Caio</span>
-            <button id="ai-chat-close">✖</button>
+  <main id="main">
+    <section class="hero proof" id="top">
+      <div class="container hero-in">
+        <div class="mark-wrap" id="markWrap">
+          <h1 class="mark" id="mark">Caio Sabino</h1>
         </div>
-        <div id="ai-chat-messages">
-            <div class="chat-msg msg-ai" id="chat-welcome">Olá! Sou a IA assistente do Caio. Sou projetada para responder dúvidas de recrutadores. Pergunte sobre a experiência dele, projetos, ou métricas de sucesso!</div>
-            <div class="typing-indicator" id="typing-indicator">A IA está processando...</div>
+        <p class="lead hero-line" id="heroLine"><!--r:hero-->Desenvolvedor OutSystems + Desenvolvedor IA<!--/r:hero--></p>
+        <div class="actions">
+          <a class="btn btn-primary crop" href="mailto:caioks@gmail.com" data-i18n="hero.mail">Escrever para mim</a>
+          <button type="button" class="btn crop" data-export="pdf" data-i18n="hero.cv">Baixar currículo</button>
         </div>
-        <div id="ai-chat-input-area">
-            <input type="text" id="ai-chat-input" placeholder="Ex: Qual a experiência dele com BD?" autocomplete="off">
-            <button id="ai-chat-send">➤</button>
+        <div class="hero-aside" id="heroAside"><!--r:timeline--><div class="timeline"><div class="tl-axis" aria-hidden="true"><span class="tl-tick big" style="--x:0.00%"><span class="num">2015</span></span><span class="tl-tick" style="--x:8.33%"><span class="num">2016</span></span><span class="tl-tick" style="--x:16.67%"><span class="num">2017</span></span><span class="tl-tick" style="--x:25.00%"><span class="num">2018</span></span><span class="tl-tick" style="--x:33.33%"><span class="num">2019</span></span><span class="tl-tick big" style="--x:41.67%"><span class="num">2020</span></span><span class="tl-tick" style="--x:50.00%"><span class="num">2021</span></span><span class="tl-tick" style="--x:58.33%"><span class="num">2022</span></span><span class="tl-tick" style="--x:66.67%"><span class="num">2023</span></span><span class="tl-tick" style="--x:75.00%"><span class="num">2024</span></span><span class="tl-tick big" style="--x:83.33%"><span class="num">2025</span></span><span class="tl-tick" style="--x:91.67%"><span class="num">2026</span></span></div><ol class="tl-events" style="--lanes:2" aria-label="Carreira de 2015 a 2026"><li class="tl-ev main" style="--x:0.00%;--lane:0"><span class="visually-hidden">2015: </span><b>Netflix Tech Support</b><span>Team Leader</span></li><li class="tl-ev main" style="--x:8.33%;--lane:1"><span class="visually-hidden">2016: </span><b>GoPro Tech Support</b><span>Quality Analyst</span></li><li class="tl-ev main" style="--x:33.33%;--lane:0"><span class="visually-hidden">2019: </span><b>Moxie Lead</b><span>Desenvolvedor OutSystems</span></li><li class="tl-ev" style="--x:41.67%;--lane:1"><span class="visually-hidden">2020: </span><b>Associate Traditional Web Developer O11</b><span>Certificação</span></li><li class="tl-ev" style="--x:50.00%;--lane:0"><span class="visually-hidden">2021: </span><b>Associate Developer O11</b><span>Certificação</span></li><li class="tl-ev" style="--x:75.00%;--lane:0"><span class="visually-hidden">2024: </span><b>Specialist Web Developer O11</b><span>Certificação</span><b>Associate Developer ODC</b><span>Certificação</span></li><li class="tl-ev main end" style="--x:91.67%;--lane:1"><span class="visually-hidden">2026: </span><b>Smart Coding Lab</b><span>Desenvolvedor OutSystems (ODC)</span><b>Web Developer Specialist ODC</b><span>Certificação</span><b>Skore e Juntaí</b><span>Apps próprios</span></li></ol></div><!--/r:timeline--></div>
+      </div>
+    </section>
+
+    <section class="section" id="now">
+      <div class="container" id="nowBody"><!--r:now-->
+      <div class="split">
+        <div class="split-text">
+          <h2>Smart Coding Lab</h2>
+          <p class="lead">Alocado em projeto de reembolso de saúde para uma cooperativa médica, em OutSystems Developer Cloud.</p>
+          <ul class="plain"><li>Desenvolve e mantém funcionalidades em aplicações Reactive no ODC: fluxos de solicitação de reembolso, filtros dinâmicos, ações em lote e timers.</li><li>Usa o Claude Code conectado ao MCP da OutSystems para ler revisões do tenant, mapear dependências (quem chama e quem grava cada entidade) e propor planos curtos antes de editar.</li><li>Documenta cada decisão com contexto, opções, impacto e critérios de aceite no formato Dado/Quando/Então, seguindo os padrões de desenvolvimento do cliente.</li><li>Investiga desempenho e integrações REST (CRM, autenticação, geração de PDF), entregando relatórios de análise com evidências de teste.</li></ul>
         </div>
+        <figure class="split-proof">
+          <div class="sheet crop">
+            <p class="sheet-title">Registro de decisão</p>
+            <dl class="record">
+              <div><dt>Contexto</dt><dd>O filtro de protocolos mostrava os cinco status em qualquer card.</dd></div>
+              <div><dt>Escolha</dt><dd>Filtrar a lista pelo card selecionado e limpar o status quando o card muda.</dd></div>
+              <div><dt>Critério de aceite</dt><dd><span class="gwt"><b>Dado</b> o card Finalizados</span><span class="gwt"><b>Quando</b> abro os filtros</span><span class="gwt"><b>Então</b> vejo Deferido, Deferido parcialmente e Indeferido</span></dd></div>
+            </dl>
+          </div>
+          <figcaption>Um registro do projeto, resumido. Toda mudança começa por um destes.</figcaption>
+        </figure>
+      </div><!--/r:now--></div>
+    </section>
+
+    <section class="section" id="outsystems">
+      <div class="container" id="osBody"><!--r:os-->
+      <div class="split">
+        <div class="split-text">
+          <h2>OutSystems desde 2019</h2>
+          <p class="lead">Desde 2019 entregando aplicações corporativas em O11 e ODC: Traditional, Reactive e Mobile, com integrações REST e SOAP e bancos MySQL e Oracle.</p>
+          <h3 class="case-h"><span class="num">5</span> certificações oficiais</h3>
+          <ul class="plain list-tight"><li><b>Web Developer Specialist (ODC)</b><span>OutSystems, nov 2026</span></li><li><b>Specialist Web Developer (O11)</b><span>OutSystems, set 2024</span></li><li><b>Associate Developer (ODC)</b><span>OutSystems, abr 2024</span></li><li><b>Associate Developer (O11)</b><span>OutSystems, ago 2021</span></li><li><b>Associate Traditional Web Developer (O11)</b><span>OutSystems, jul 2020</span></li></ul>
+        </div>
+        <div class="split-proof">
+          <h3 class="sub-h">Experiência OutSystems</h3>
+          <div class="set">
+          <details class="job">
+            <summary>
+              <span class="j-period num">Nov 2026 até hoje</span>
+              <span class="j-role">Desenvolvedor OutSystems (ODC)</span>
+              <span class="j-co">Smart Coding Lab, Remoto, Brasil</span>
+            </summary>
+            <ul class="plain"><li>Desenvolve e mantém funcionalidades em aplicações Reactive no ODC: fluxos de solicitação de reembolso, filtros dinâmicos, ações em lote e timers.</li><li>Usa o Claude Code conectado ao MCP da OutSystems para ler revisões do tenant, mapear dependências (quem chama e quem grava cada entidade) e propor planos curtos antes de editar.</li><li>Documenta cada decisão com contexto, opções, impacto e critérios de aceite no formato Dado/Quando/Então, seguindo os padrões de desenvolvimento do cliente.</li><li>Investiga desempenho e integrações REST (CRM, autenticação, geração de PDF), entregando relatórios de análise com evidências de teste.</li><li>Publica fase a fase em Development, com validação antes de cada promoção de ambiente.</li></ul>
+            <p class="stack">OutSystems ODC, Reactive, Claude Code, MCP, REST, Playwright</p>
+          </details>
+          <details class="job" open>
+            <summary>
+              <span class="j-period num">Mai 2019 a Nov 2024</span>
+              <span class="j-role">Desenvolvedor OutSystems</span>
+              <span class="j-co">Moxie Lead, Lisboa, Portugal</span>
+            </summary>
+            <ul class="plain"><li>Atuou no ciclo completo de desenvolvimento (SDLC) de aplicações críticas, liderando entregas de plataformas globais com 95% de satisfação dos usuários.</li><li>Otimizou queries e estruturas de banco (MySQL, Oracle), reduzindo em 40% o tempo de resposta das aplicações.</li><li>Implementou integrações complexas via APIs REST e SOAP, aumentando em 30% a estabilidade da troca de dados com sistemas legados.</li><li>Trabalhou em times Scrum, reduzindo bugs pós-produção com testes de componentes e entregas contínuas.</li></ul>
+            <p class="stack">OutSystems O11, Traditional &amp; Reactive, Mobile, SQL, REST/SOAP, Scrum</p>
+          </details></div>
+        </div>
+      </div>
+      <h3 class="sub-h sub-gap">Projetos OutSystems</h3>
+      <div class="index set">
+      <details class="row" data-kind="outsystems" data-project-row="sinal" id="p-sinal" open>
+        <summary class="row-head">
+          <span class="r-title">Plataforma de reembolso de saúde</span>
+          <span class="r-kind">OutSystems ODC</span>
+          <span class="r-status">Smart Coding Lab</span>
+          <span class="r-year num">2026</span>
+          <span class="r-toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="case case-text-only">
+          <div class="case-text">
+            <p class="lead">Desenvolvimento assistido por IA em um projeto corporativo de ODC.</p>
+            <p>Projeto de cliente na Smart Coding Lab. Combino o Claude Code e o MCP da OutSystems para analisar o modelo do app, propor mudanças pequenas e seguras e documentar decisões, testes e evidências para o time.</p>
+            <h4 class="case-h">Destaques</h4>
+            <ul class="plain"><li>Filtros dinâmicos ligados a cards de status, com critérios de aceite Dado/Quando/Então</li><li>Análise de caminhos de escrita de dados e de desempenho de geração de PDF</li><li>Skills de projeto com padrões visuais e de layout de ações do time</li></ul>
+            <p class="stack"><span class="label">Stack</span> OutSystems ODC, Reactive, Claude Code, MCP, REST, Postman</p>
+            <button type="button" class="btn btn-quiet" data-ask="Plataforma de reembolso de saúde">Perguntar sobre este projeto</button>
+          </div>
+        </div>
+      </details>
+      <details class="row" data-kind="outsystems" data-project-row="redcross" id="p-redcross">
+        <summary class="row-head">
+          <span class="r-title">Plataforma Red Cross</span>
+          <span class="r-kind">OutSystems</span>
+          <span class="r-status">Entregue</span>
+          <span class="r-year num">Moxie Lead</span>
+          <span class="r-toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="case case-text-only">
+          <div class="case-text">
+            <p class="lead">Plataforma unificada desenvolvida de ponta a ponta.</p>
+            <p>Liderei o desenvolvimento de uma plataforma unificada, do modelo de dados à lógica de back-office e à interface para o usuário final.</p>
+            <h4 class="case-h">Destaques</h4>
+            <ul class="plain"><li>Arquitetura de dados</li><li>Back-office e regras de negócio</li><li>Interface para o público</li></ul>
+            <p class="stack"><span class="label">Stack</span> OutSystems, SQL, REST</p>
+            <button type="button" class="btn btn-quiet" data-ask="Plataforma Red Cross">Perguntar sobre este projeto</button>
+          </div>
+        </div>
+      </details>
+      <details class="row" data-kind="outsystems" data-project-row="rh" id="p-rh">
+        <summary class="row-head">
+          <span class="r-title">Automação de RH</span>
+          <span class="r-kind">OutSystems</span>
+          <span class="r-status">Entregue</span>
+          <span class="r-year num">Moxie Lead</span>
+          <span class="r-toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="case case-text-only">
+          <div class="case-text">
+            <p class="lead">Web e mobile para processos de RH e liderança.</p>
+            <p>Soluções web e mobile que automatizaram processos operacionais e de liderança, poupando mais de 100 horas mensais de trabalho manual.</p>
+            <h4 class="case-h">Destaques</h4>
+            <ul class="plain"><li>100+ horas/mês economizadas</li><li>Apps web e mobile</li><li>Fluxos de aprovação</li></ul>
+            <p class="stack"><span class="label">Stack</span> OutSystems, Mobile, Reactive</p>
+            <button type="button" class="btn btn-quiet" data-ask="Automação de RH">Perguntar sobre este projeto</button>
+          </div>
+        </div>
+      </details>
+      <details class="row" data-kind="outsystems" data-project-row="kings" id="p-kings">
+        <summary class="row-head">
+          <span class="r-title">Ecossistema Kings III</span>
+          <span class="r-kind">OutSystems</span>
+          <span class="r-status">Entregue</span>
+          <span class="r-year num">Moxie Lead</span>
+          <span class="r-toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="case case-text-only">
+          <div class="case-text">
+            <p class="lead">Funcionalidades e manutenção em vários apps reativos e mobile.</p>
+            <p>Entreguei funcionalidades de alto valor em diversos apps reativos e mobile e corrigi gargalos que aumentaram a estabilidade da operação.</p>
+            <h4 class="case-h">Destaques</h4>
+            <ul class="plain"><li>Vários apps Reactive e Mobile</li><li>Manutenção corretiva crítica</li><li>Mais estabilidade operacional</li></ul>
+            <p class="stack"><span class="label">Stack</span> OutSystems, Reactive, Mobile</p>
+            <button type="button" class="btn btn-quiet" data-ask="Ecossistema Kings III">Perguntar sobre este projeto</button>
+          </div>
+        </div>
+      </details>
+      </div><!--/r:os--></div>
+    </section>
+
+    <section class="section" id="ai">
+      <div class="container" id="aiBody"><!--r:ai-->
+      <div class="split">
+        <div class="split-text">
+          <h2>Desenvolvimento com IA</h2>
+          <p class="lead">Uso agentes de IA como ferramenta de engenharia, com os controles de um time sério: escopo definido, revisão humana, permissões mínimas e evidência de teste.</p>
+          <p>Em 2026 a IA virou parte central do meu jeito de trabalhar. Uso o Claude Code como um par de programação: escrevo especificações, deixo o agente propor um plano, reviso, aprovo e valido cada entrega com testes e evidências. Criei skills, conectei MCPs (OutSystems, Gmail, Drive, Calendar), automatizei tarefas agendadas e publiquei apps reais assim.</p>
+        </div>
+        <dl class="split-proof set ways">
+          <div><dt>Ferramentas agênticas</dt><dd>Claude Code com subagentes, worktrees em paralelo, hooks e skills próprias. Servidores MCP ligam o agente ao OutSystems ODC, Gmail, Drive, Calendar e ao navegador.</dd></div><div><dt>Supervisão humana</dt><dd>Especificação, plano revisado e aprovado, implementação e validação. Enviar, publicar, fazer commit ou push só acontece com aprovação explícita.</dd></div><div><dt>Governança e segurança</dt><dd>Regras por projeto que proíbem credenciais e dados sensíveis no contexto do agente, permissões por ferramenta, dados de cliente fora de serviços externos e repositórios privados separados dos públicos.</dd></div><div><dt>Verificação com evidência</dt><dd>Testes, lint, revisão de código por agente e checagem no navegador antes de entregar. Cada entrega diz o que foi testado e o que não foi.</dd></div><div><dt>Custo e escolha de modelo</dt><dd>O modelo certo para cada tarefa: modelos rápidos para buscas e rotinas, um subagente dedicado para decisões críticas, saída de comandos condensada para gastar menos tokens.</dd></div><div><dt>Rastreabilidade</dt><dd>Decisões registradas com contexto, opções, impacto e critérios Dado/Quando/Então. Mudanças pequenas e reversíveis, publicadas fase a fase.</dd></div><div><dt>Automação em operação</dt><dd>Agentes agendados com histórico persistente e notificação, rodando rotinas reais todos os dias.</dd></div>
+        </dl>
+      </div>
+      <h3 class="sub-h sub-gap">Projetos com IA</h3>
+      <div class="index set">
+      <details class="row" data-kind="ai" data-project-row="skore" id="p-skore">
+        <summary class="row-head">
+          <span class="r-title">Skore: Jurado de Batalha</span>
+          <span class="r-kind">App Android</span>
+          <span class="r-status">Google Play</span>
+          <span class="r-year num">2026</span>
+          <span class="r-toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="case case-text-only">
+          <div class="case-text">
+            <p class="lead">O app do jurado de batalha de rima. 100% offline.</p>
+            <p>Nasceu da minha experiência organizando a batalha Gigantes à Margem. O jurado cria o evento, monta os duelos, dá notas volta a volta e exporta o relatório em PDF. Escrito do zero com o Claude Code, da especificação ao pacote para a Play Store.</p>
+          </div>
+          <dl class="pci">
+            <div><dt class="case-h">Como foi feito</dt><dd><ul class="plain"><li>Especificação escrita antes do código: regras de pontuação, telas e casos-limite</li><li>Implementação em ciclos curtos, com o plano do agente revisado e aprovado a cada etapa</li><li>Build e assinatura com EAS, publicação acompanhada até a Google Play</li></ul></dd></div>
+            <div><dt class="case-h">Controles e supervisão</dt><dd><ul class="plain"><li>Revisão humana de cada mudança antes de aceitar</li><li>Dados só no aparelho (SQLite), sem login nem coleta, o que simplifica privacidade e as regras da loja</li><li>Roteiro de testes manuais por sistema de avaliação antes de cada versão</li></ul></dd></div>
+            <div><dt class="case-h">Resultado</dt><dd><ul class="plain"><li>Publicado na Google Play</li><li>Do zero à loja por uma pessoa, com o agente na implementação e eu na revisão</li></ul></dd></div>
+          </dl>
+          <div class="case-text"><p class="stack"><span class="label">Stack</span> React Native, Expo, TypeScript, Expo Router, SQLite, EAS Build</p>
+            <button type="button" class="btn btn-quiet" data-ask="Skore: Jurado de Batalha">Perguntar sobre este projeto</button></div>
+        </div>
+      </details>
+      <details class="row" data-kind="ai" data-project-row="juntai" id="p-juntai">
+        <summary class="row-head">
+          <span class="r-title">Juntaí: Merge Brasileiro</span>
+          <span class="r-kind">Jogo Android</span>
+          <span class="r-status">Google Play</span>
+          <span class="r-year num">2026</span>
+          <span class="r-toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="case case-text-only">
+          <div class="case-text">
+            <p class="lead">Jogo de drop-merge com a fauna, as frutas e o folclore do Brasil.</p>
+            <p>Jogo de física para Android desenvolvido principalmente por prompts com o Claude Code, em sprints com decisões registradas. Três mundos (Fauna, Pomar, Folclore), ranking global, trilha em clima de bossa sintetizada em tempo real e arte gerada com IA por um pipeline próprio em Python.</p>
+          </div>
+          <dl class="pci">
+            <div><dt class="case-h">Como foi feito</dt><dd><ul class="plain"><li>Sprints com decisões registradas em arquivo do próprio projeto</li><li>Pipeline Python próprio para tratar arte gerada por IA: recorte, fatiamento e exportação</li><li>Integração com Firebase (Firestore, Analytics, Crashlytics, Remote Config) validada em aparelho real</li></ul></dd></div>
+            <div><dt class="case-h">Controles e supervisão</dt><dd><ul class="plain"><li>Ranking com login anônimo e apelidos gerados: nenhum texto livre de usuário para moderar</li><li>Áudio 100% procedural: nenhum arquivo de terceiros, sem risco de licença</li><li>Teste fechado na Google Play antes do lançamento</li></ul></dd></div>
+            <div><dt class="case-h">Resultado</dt><dd><ul class="plain"><li>Publicado na Google Play</li><li>Três mundos, ranking global e monetização com AdMob prontos</li></ul></dd></div>
+          </dl>
+          <div class="case-text"><p class="stack"><span class="label">Stack</span> Phaser 3, Matter.js, TypeScript, Capacitor, Firebase, AdMob, Python</p>
+            <button type="button" class="btn btn-quiet" data-ask="Juntaí: Merge Brasileiro">Perguntar sobre este projeto</button></div>
+        </div>
+      </details>
+      <details class="row" data-kind="ai" data-project-row="arquivo" id="p-arquivo">
+        <summary class="row-head">
+          <span class="r-title">Arquivo Proibido</span>
+          <span class="r-kind">Pipeline de conteúdo</span>
+          <span class="r-status">Canais PT e EN</span>
+          <span class="r-year num">2026</span>
+          <span class="r-toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="case case-text-only">
+          <div class="case-text">
+            <p class="lead">Canais de YouTube Shorts produzidos com um pipeline de IA de ponta a ponta.</p>
+            <p>Mais de 200 vídeos em português e inglês sobre histórias reais pouco conhecidas. Criei skills do Claude para cada etapa e um motor de renderização em Python que monta narração, imagens, legendas e créditos.</p>
+          </div>
+          <dl class="pci">
+            <div><dt class="case-h">Como foi feito</dt><dd><ul class="plain"><li>Cada etapa virou uma skill reutilizável: pesquisa de tendência, roteiro, prompts visuais por cena, SEO e análise de métricas</li><li>Motor de renderização em Python que monta narração, imagens, legendas e créditos em lote por idioma</li><li>Rotinas agendadas para upload e análise semanal de desempenho</li></ul></dd></div>
+            <div><dt class="case-h">Controles e supervisão</dt><dd><ul class="plain"><li>Revisão humana do roteiro e dos fatos antes de gerar qualquer mídia</li><li>Modelo e ferramenta escolhidos por etapa para controlar custo</li><li>Métricas do YouTube Studio decidem o que dobrar e o que cortar</li></ul></dd></div>
+            <div><dt class="case-h">Resultado</dt><dd><ul class="plain"><li>Mais de 200 vídeos publicados em português e inglês</li><li>Uma produção manual virou um pipeline repetível</li></ul></dd></div>
+          </dl>
+          <div class="case-text"><p class="stack"><span class="label">Stack</span> Claude Code, Skills, Python, ElevenLabs, IA generativa, YouTube</p>
+            <button type="button" class="btn btn-quiet" data-ask="Arquivo Proibido">Perguntar sobre este projeto</button></div>
+        </div>
+      </details>
+      <details class="row" data-kind="ai" data-project-row="automacoes" id="p-automacoes">
+        <summary class="row-head">
+          <span class="r-title">Agentes e automações pessoais</span>
+          <span class="r-kind">Agentes agendados</span>
+          <span class="r-status">Em uso</span>
+          <span class="r-year num">2026</span>
+          <span class="r-toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="case case-text-only">
+          <div class="case-text">
+            <p class="lead">Tarefas agendadas com agentes que pesquisam, registram e avisam.</p>
+            <p>Uso tarefas agendadas do Claude para rotinas reais: monitor diário de preço com busca de cupons, histórico em Markdown e aviso no WhatsApp; resumos de e-mail; análises semanais de métricas.</p>
+          </div>
+          <dl class="pci">
+            <div><dt class="case-h">Como foi feito</dt><dd><ul class="plain"><li>Tarefas agendadas com instruções versionadas e histórico em Markdown</li><li>Integrações via MCP com Gmail, Google Drive e Google Calendar</li><li>Notificação por WhatsApp, com push como reserva</li></ul></dd></div>
+            <div><dt class="case-h">Controles e supervisão</dt><dd><ul class="plain"><li>Confirmação obrigatória para ações irreversíveis: enviar, publicar, apagar, pagar</li><li>Memória persistente com escopo limitado e sem segredos</li><li>Saída de comandos condensada para gastar menos tokens</li></ul></dd></div>
+            <div><dt class="case-h">Resultado</dt><dd><ul class="plain"><li>Rotinas diárias rodando sem intervenção</li><li>Monitor de preço com busca de cupons e aviso automático</li></ul></dd></div>
+          </dl>
+          <div class="case-text"><p class="stack"><span class="label">Stack</span> Claude, Tarefas agendadas, MCP, PowerShell, WhatsApp API</p>
+            <button type="button" class="btn btn-quiet" data-ask="Agentes e automações pessoais">Perguntar sobre este projeto</button></div>
+        </div>
+      </details>
+      </div><!--/r:ai--></div>
+    </section>
+
+    <section class="section" id="experience">
+      <div class="container" id="expBody"><!--r:exp-->
+      <div class="split">
+        <div class="split-text">
+          <h2>Antes do desenvolvimento</h2>
+          <p class="lead">Comecei em suporte técnico e liderança de equipes em Lisboa, onde aprendi a medir o que importa: CSAT, resolução no primeiro contato, retrabalho. Em 2019 migrei para o desenvolvimento e passei 5 anos e meio construindo plataformas OutSystems para clientes globais na Moxie Lead.</p>
+          <p>Gosto de problemas concretos, de entregar rápido sem abrir mão de qualidade e de deixar tudo documentado para o próximo dev.</p>
+        </div>
+        <div class="split-proof set">
+          
+          <details class="job" open>
+            <summary>
+              <span class="j-period num">Out 2016 a Jan 2018</span>
+              <span class="j-role">Quality Analyst</span>
+              <span class="j-co">GoPro Tech Support, Lisboa, Portugal</span>
+            </summary>
+            <ul class="plain"><li>Implantou auditorias de qualidade e ciclos de feedback contínuo, reduzindo em 25% a taxa de rechamada e elevando a resolução no primeiro contato.</li></ul>
+            <p class="stack">Qualidade, KPIs, Feedback</p>
+          </details>
+          <details class="job" open>
+            <summary>
+              <span class="j-period num">Mar 2015 a Set 2016</span>
+              <span class="j-role">Team Leader</span>
+              <span class="j-co">Netflix Tech Support, Lisboa, Portugal</span>
+            </summary>
+            <ul class="plain"><li>Liderou equipe técnica acompanhando KPIs e padrões de excelência, mantendo o CSAT do time acima de 90%.</li></ul>
+            <p class="stack">Liderança, CSAT, Gestão de equipe</p>
+          </details>
+        </div>
+      </div><!--/r:exp--></div>
+    </section>
+
+    <section class="section band" id="skills">
+      <div class="container" id="skillsBody"><!--r:skills-->
+      <h2>Ferramentas, formação e idiomas</h2>
+      <div class="skills-grid">
+        <dl class="set groups"><div><dt>Low-code</dt><dd>OutSystems ODC, OutSystems O11, Reactive Web, Traditional Web, Mobile (OutSystems), ODC Mentor, Arquitetura de software</dd></div><div><dt>IA</dt><dd>Claude Code, Claude (agentes e skills), MCP, Engenharia de prompt, Subagentes e worktrees, Tarefas agendadas, IA generativa (imagem, vídeo, voz)</dd></div><div><dt>Mobile &amp; Web</dt><dd>React Native, Expo, TypeScript, Phaser 3, Capacitor, Firebase, HTML/CSS/JS</dd></div><div><dt>Dados &amp; Integrações</dt><dd>SQL (MySQL, Oracle), Otimização de banco, REST, SOAP, Postman, SQLite, Firestore</dd></div><div><dt>Processo</dt><dd>Agile / Scrum, Jira, CI/CD, Testes e evidências, Playwright, Git e GitHub, Documentação de decisões</dd></div></dl>
+        <div class="creds">
+          <h3 class="case-h">Formação</h3>
+          <ul class="plain list-tight"><li><b>Bootcamp de Fullstack Development</b><span>Code for All (antiga Academia de Código), Lisboa</span></li></ul>
+          <h3 class="case-h">Idiomas</h3>
+          <ul class="plain list-tight"><li><b>Português</b><span>Nativo</span></li><li><b>Inglês</b><span>Fluente (C1)</span></li></ul>
+          <h3 class="case-h">Fora do código</h3>
+          <p>Artes marciais, cultura hip-hop (organizador da batalha de rima Gigantes à Margem), tecnologia e cultura maker.</p>
+        </div>
+      </div><!--/r:skills--></div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container" id="contactBody"><!--r:contact-->
+      <div class="split">
+        <div class="split-text">
+          <h2>Fale comigo</h2>
+          <p class="lead">Aberto a projetos OutSystems, desenvolvimento com IA e boas conversas sobre tecnologia.</p>
+          <div class="actions">
+            <button type="button" class="btn crop" data-export="pdf">Currículo em PDF</button>
+            <button type="button" class="btn crop" data-export="docx">Currículo em DOCX</button>
+          </div>
+        </div>
+        <dl class="split-proof set reach">
+          <div><dt>E-mail</dt><dd><a href="mailto:caioks@gmail.com">caioks@gmail.com</a></dd></div>
+          <div><dt>WhatsApp</dt><dd><a href="https://wa.me/5511915115427" target="_blank" rel="noopener">+55 (11) 91511-5427</a></dd></div>
+          <div><dt>LinkedIn</dt><dd><a href="https://linkedin.com/in/caioks" target="_blank" rel="noopener">linkedin.com/in/caioks</a></dd></div>
+          <div><dt>GitHub</dt><dd><a href="https://github.com/caioks" target="_blank" rel="noopener">github.com/caioks</a></dd></div>
+        </dl>
+      </div><!--/r:contact--></div>
+    </section>
+  </main>
+
+  <footer class="footer proof">
+    <div class="container">
+      <p class="mast">Caio Sabino</p>
+      <div class="foot-row">
+        <nav class="foot-links" aria-label="Rodapé">
+          <a href="#outsystems" data-i18n="nav.os">OutSystems</a>
+          <a href="#ai" data-i18n="nav.ai">IA</a>
+          <a href="#experience" data-i18n="nav.exp">Carreira</a>
+          <a href="#skills" data-i18n="nav.skills">Ferramentas</a>
+          <a href="https://github.com/caioks" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://linkedin.com/in/caioks" target="_blank" rel="noopener">LinkedIn</a>
+        </nav>
+        <p class="legal"><span>© <span id="year">2026</span> Caio Kellermann Sabino.</span> <span data-i18n="footer.made">Feito com o Claude Code e hospedado no GitHub Pages.</span></p>
+      </div>
     </div>
+  </footer>
 
-    <script>
-        const translations = {
-            pt: {
-                role: "Especialista OutSystems | Desenvolvedor Web & Mobile",
-                loc: "São Paulo, SP, Brasil",
-                tSummary: "Resumo Profissional",
-                txtSummary: "Profissional certificado OutSystems (O11 e ODC) com mais de 5 anos de atuação direta no desenvolvimento de soluções corporativas de alto impacto. Especialista em arquitetar e entregar aplicações escaláveis. Foco na construção de ecossistemas integrados via APIs RESTful, otimização de banco de dados relacionais e adoção de práticas Ágeis (Scrum). Histórico comprovado de entregas orientadas a resultados, unindo estabilidade sistêmica a métricas de alta performance técnica e satisfação do cliente.",
-                tExp: "Experiência Profissional",
-                job1Title: "Desenvolvedor OutSystems",
-                job1Bullets: [
-                    "Atuou no ciclo de vida completo de desenvolvimento (SDLC) para aplicações críticas, liderando projetos de plataformas globais que atingiram um índice de 95% de satisfação dos usuários.",
-                    "Otimizou estruturalmente as queries e o banco de dados (MySQL, Oracle), reduzindo o tempo de resposta das aplicações em 40% e elevando significativamente a fluidez da experiência do usuário.",
-                    "Implementou integrações complexas via APIs RESTful, garantindo comunicação segura e aumentando a estabilidade e eficiência na troca de dados legados em 30%.",
-                    "Engajou-se em ritos Ágeis (Scrum), reduzindo bugs em pós-produção através de testes rigorosos de componentes e entregas contínuas alinhadas aos requisitos de negócios."
-                ],
-                job2Company: "GoPro Tech Support | Lisboa, Portugal",
-                job2Bullets: [
-                    "Liderou a implementação de auditorias de qualidade e loops de feedback contínuos, reduzindo a taxa de rechamada (call-back) em 25% e impulsionando a resolução no primeiro contato."
-                ],
-                job3Bullets: [
-                    "Gerenciou e liderou uma equipe técnica, monitorando KPIs e assegurando padrões de excelência operacional, mantendo a satisfação do cliente (CSAT) da equipe consistentemente acima de 90%."
-                ],
-                tProj: "Projetos de Destaque",
-                projList: [
-                    "<strong>Sistema Red Cross:</strong> Liderou o desenvolvimento ponta-a-ponta de uma plataforma unificada, desenhando a arquitetura de dados, lógicas de back-office e a interface voltada ao cliente final.",
-                    "<strong>Automação de RH:</strong> Desenvolveu soluções mobile e web que automatizaram processos operacionais e de liderança, poupando mais de 100 horas mensais de esforço manual da equipe.",
-                    "<strong>Plataforma Kings III:</strong> Entregou funcionalidades de alto valor agregado em ambientes reativos e mobile, corrigindo gargalos e elevando drasticamente a estabilidade operacional."
-                ],
-                tSkills: "Competências",
-                skTr: "Traditional & Reactive",
-                skMob: "Mobile Apps",
-                skArch: "Arquitetura de Software",
-                skOpt: "Otimização de DB",
-                tCerts: "Certificações",
-                tEdu: "Formação",
-                eduTitle: "Bootcamp de Fullstack Development",
-                tProfile: "Perfil & Idiomas",
-                extraContent: "<strong>Idiomas</strong>Português (Nativo)<br>Inglês (Fluente / C1)<strong>Perfil</strong>Focado em resolução analítica de problemas. Entusiasta de tecnologia, artes marciais e eventos culturais (organizador da batalha de rap Gigantes à Margem).",
-                chatTitle: "IA Recrutadora do Caio",
-                chatWelcome: "Olá! Sou a IA assistente do Caio. Sou projetada para responder dúvidas de recrutadores. Pergunte sobre a experiência dele, projetos, ou métricas de sucesso!",
-                chatPlaceholder: "Ex: Qual a experiência dele com BD?",
-                typing: "A IA está processando..."
-            },
-            en: {
-                role: "OutSystems Specialist | Web & Mobile Developer",
-                loc: "São Paulo, SP, Brazil",
-                tSummary: "Professional Summary",
-                txtSummary: "Certified OutSystems Professional (O11 and ODC) with over 5 years of hands-on experience developing high-impact enterprise solutions. Specialized in architecting and delivering scalable applications. Strong focus on building integrated ecosystems via RESTful APIs, optimizing relational databases, and adopting Agile (Scrum) practices. Proven track record of results-driven delivery, combining system stability with high technical performance metrics and client satisfaction.",
-                tExp: "Professional Experience",
-                job1Title: "OutSystems Developer",
-                job1Bullets: [
-                    "Acted in the full Software Development Life Cycle (SDLC) for critical applications, spearheading platform development that achieved a 95% user satisfaction score from global clients.",
-                    "Optimized queries and relational database structures (MySQL, Oracle), improving application response times by 40% and significantly enhancing overall user experience.",
-                    "Implemented complex integrations via REST APIs, ensuring secure data flow and reducing system integration bottlenecks by 30%.",
-                    "Actively engaged in Agile (Scrum) ceremonies, reducing post-deployment bugs through robust component testing and continuous software delivery."
-                ],
-                job2Company: "GoPro Tech Support | Lisbon, Portugal",
-                job2Bullets: [
-                    "Led quality assurance initiatives and established continuous feedback loops that reduced customer call-back rates by 25%, heavily boosting first-contact resolution metrics."
-                ],
-                job3Bullets: [
-                    "Managed a technical support team, tracking performance metrics (KPIs) and driving high standards of operational excellence to maintain a consistent team CSAT above 90%."
-                ],
-                tProj: "Highlighted Projects",
-                projList: [
-                    "<strong>Red Cross Platform:</strong> Spearheaded the from-scratch development of a unified platform, designing the database structure, back-office business logic, and the customer-facing interface.",
-                    "<strong>HR Process Automation:</strong> Engineered comprehensive web and mobile tools for HR management, successfully automating workflows and saving 100+ hours of manual effort monthly.",
-                    "<strong>Kings III Ecosystem:</strong> Delivered high-value features across multiple reactive and mobile applications, executing critical corrective maintenance to enhance operational stability."
-                ],
-                tSkills: "Technical Skills",
-                skTr: "Traditional & Reactive",
-                skMob: "Mobile Apps",
-                skArch: "Software Architecture",
-                skOpt: "DB Optimization",
-                tCerts: "Certifications",
-                tEdu: "Education",
-                eduTitle: "Fullstack Development Bootcamp",
-                tProfile: "Profile & Languages",
-                extraContent: "<strong>Languages</strong>Portuguese (Native)<br>English (Fluent / C1)<strong>Profile</strong>Analytical problem solver and continuous learner. Hobbies include martial arts, maker culture (home brewing), and cultural event organizer (Gigantes à Margem rap battle).",
-                chatTitle: "Caio's AI Recruiter",
-                chatWelcome: "Hello! I am Caio's AI assistant designed to answer recruiter questions. Ask about his experience, projects, or success metrics!",
-                chatPlaceholder: "Ex: What is his database experience?",
-                typing: "AI is processing..."
-            }
-        };
+  <button type="button" class="chat-fab btn crop" id="chatFab" data-open-chat><span data-i18n="chat.fab">Perguntar</span></button>
+  <section class="chat sheet crop" id="chat" aria-labelledby="chatTitle" hidden>
+    <header class="chat-head">
+      <div><h2 class="chat-title" id="chatTitle" data-i18n="chat.title">Assistente do Caio</h2><p class="chat-sub" data-i18n="chat.sub">Responde a partir do currículo, sem IA externa</p></div>
+      <button type="button" class="tool tool-icon" id="chatClose" data-i18n-aria="chat.close" aria-label="Fechar o assistente">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </header>
+    <div class="chat-log" id="chatLog" aria-live="polite"></div>
+    <div class="chat-chips" id="chatChips"></div>
+    <form class="chat-input" id="chatForm">
+      <label class="visually-hidden" for="chatInput" data-i18n="chat.ph">Pergunte algo</label>
+      <input id="chatInput" name="q" type="text" autocomplete="off" maxlength="300" data-i18n-ph="chat.ph" placeholder="Pergunte algo">
+      <button type="submit" class="btn btn-send" data-i18n-aria="chat.send" aria-label="Enviar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+      </button>
+    </form>
+  </section>
 
-        function switchLang(lang) {
-            document.querySelectorAll('.ui-btn[id^="btn-"]').forEach(b => {
-                if(b.id === 'btn-pt' || b.id === 'btn-en') b.classList.remove('active');
-            });
-            document.getElementById('btn-' + lang).classList.add('active');
-            
-            const t = translations[lang];
-            document.getElementById('txt-role').textContent = t.role;
-            document.getElementById('txt-loc').textContent = t.loc;
-            document.getElementById('t-summary').textContent = t.tSummary;
-            document.getElementById('txt-summary').textContent = t.txtSummary;
-            document.getElementById('t-exp').textContent = t.tExp;
-            document.getElementById('job1-title').textContent = t.job1Title;
-            
-            const b1 = document.getElementById('job1-bullets');
-            b1.innerHTML = t.job1Bullets.map(bullet => `<li>${bullet}</li>`).join('');
-            
-            document.getElementById('job2-company').textContent = t.job2Company;
-            const b2 = document.getElementById('job2-bullets');
-            b2.innerHTML = t.job2Bullets.map(bullet => `<li>${bullet}</li>`).join('');
+  <div class="print-cv" id="printCv" aria-hidden="true"></div>
+  <div class="toast" id="toast" role="status"></div>
 
-            const b3 = document.getElementById('job3-bullets');
-            b3.innerHTML = t.job3Bullets.map(bullet => `<li>${bullet}</li>`).join('');
-
-            document.getElementById('t-proj').textContent = t.tProj;
-            const pList = document.getElementById('proj-list');
-            pList.innerHTML = t.projList.map(item => `<li>${item}</li>`).join('');
-
-            document.getElementById('t-skills').textContent = t.tSkills;
-            document.getElementById('sk-tr').textContent = t.skTr;
-            document.getElementById('sk-mob').textContent = t.skMob;
-            document.getElementById('sk-arch').textContent = t.skArch;
-            document.getElementById('sk-opt').textContent = t.skOpt;
-            document.getElementById('t-certs').textContent = t.tCerts;
-            document.getElementById('t-edu').textContent = t.tEdu;
-            document.getElementById('edu-title').textContent = t.eduTitle;
-            document.getElementById('t-profile').textContent = t.tProfile;
-            document.getElementById('extra-content').innerHTML = t.extraContent;
-            
-            document.getElementById('chat-title-text').textContent = t.chatTitle;
-            document.getElementById('chat-welcome').textContent = t.chatWelcome;
-            document.getElementById('ai-chat-input').placeholder = t.chatPlaceholder;
-            document.getElementById('typing-indicator').textContent = t.typing;
-        }
-
-        function toggleTheme() {
-            const htmlEl = document.documentElement;
-            const themeBtn = document.getElementById('btn-theme');
-            if (htmlEl.getAttribute('data-theme') === 'dark') {
-                htmlEl.setAttribute('data-theme', 'light');
-                themeBtn.textContent = '🌙';
-            } else {
-                htmlEl.setAttribute('data-theme', 'dark');
-                themeBtn.textContent = '☀️';
-            }
-        }
-
-        function downloadPDF() {
-            window.print();
-        }
-
-        function downloadDOCX() {
-            // Generate clean HTML blob formatted as a Word document (.doc)
-            const htmlContent = `
-                <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
-                <head><meta charset='utf-8'><title>Caio Sabino CV</title></head>
-                <body style="font-family:Arial, sans-serif; color:#333;">
-                    <h1>Caio Kellermann Sabino</h1>
-                    <h2>Especialista OutSystems | Desenvolvedor Web & Mobile</h2>
-                    <p><b>Local:</b> São Paulo, SP, Brasil | <b>Telefone:</b> (11) 915115427 | <b>Email:</b> caioks@gmail.com | <b>LinkedIn:</b> linkedin.com/in/caioks</p>
-                    <hr/>
-                    <h3>Resumo Profissional</h3>
-                    <p>${document.getElementById('txt-summary').textContent}</p>
-                    <h3>Experiência Profissional</h3>
-                    <p><b>Desenvolvedor OutSystems</b> - Moxie Lead (Lisboa, Portugal) | Mai 2019 – Nov 2024</p>
-                    <ul>
-                        <li>Atuou no ciclo de vida completo de desenvolvimento (SDLC) para aplicações críticas, atingindo 95% de satisfação.</li>
-                        <li>Otimizou queries e banco de dados (MySQL, Oracle), reduzindo o tempo de resposta em 40%.</li>
-                        <li>Implementou integrações via APIs RESTful, aumentando a estabilidade e eficiência em 30%.</li>
-                    </ul>
-                    <p><b>Quality Analyst</b> - GoPro Tech Support | Out 2016 – Jan 2018</p>
-                    <p><b>Team Leader</b> - Netflix Tech Support | Mar 2015 – Set 2016</p>
-                    <h3>Projetos de Destaque</h3>
-                    <p><b>Sistema Red Cross:</b> Desenvolvimento ponta-a-ponta de plataforma unificada.</p>
-                    <p><b>Automação de RH:</b> Soluções web/mobile que pouparam 100+ horas mensais.</p>
-                    <h3>Competências</h3>
-                    <p>OutSystems (O11 & ODC), Traditional & Reactive, Mobile Apps, SQL (MySQL, Oracle), REST APIs & SOAP, Arquitetura de Software, Otimização de DB, Agile/Scrum.</p>
-                    <h3>Certificações</h3>
-                    <p>Specialist Web Developer (O11) | Associate Developer (ODC) | Associate Developer (O11)</p>
-                </body>
-                </html>
-            `;
-            const blob = new Blob(['\ufeff' + htmlContent], { type: 'application/msword' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = 'Caio_Sabino_CV.doc';
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-        }
-
-        // AI Chatbot interactive logic
-        const chatBtn = document.getElementById('ai-chat-btn');
-        const chatWindow = document.getElementById('ai-chat-window');
-        const closeBtn = document.getElementById('ai-chat-close');
-        const inputField = document.getElementById('ai-chat-input');
-        const sendBtn = document.getElementById('ai-chat-send');
-        const messagesContainer = document.getElementById('ai-chat-messages');
-        const typingIndicator = document.getElementById('typing-indicator');
-
-        let chatHistory = [];
-        const resumeData = `Candidato: Caio Kellermann Sabino | OutSystems Specialist & Fullstack Developer | Contato: caioks@gmail.com, (11) 915115427. Experiência: 5 anos na Moxie Lead, otimização de DB em 40%, satisfação de clientes globais em 95%.`;
-        const systemPrompt = `Você é o assistente virtual recrutador do Caio Sabino. Responda baseando-se nestes dados: ${resumeData}. Seja profissional, sucinto e persuasivo em português ou inglês conforme o idioma da pergunta.`;
-
-        chatBtn.addEventListener('click', () => {
-            chatWindow.style.display = chatWindow.style.display === 'flex' ? 'none' : 'flex';
-            if(chatWindow.style.display === 'flex') inputField.focus();
-        });
-        closeBtn.addEventListener('click', () => chatWindow.style.display = 'none');
-
-        function appendMessage(text, isUser) {
-            const msgDiv = document.createElement('div');
-            msgDiv.className = 'chat-msg ' + (isUser ? 'msg-user' : 'msg-ai');
-            msgDiv.textContent = text;
-            messagesContainer.insertBefore(msgDiv, typingIndicator);
-            messagesContainer.scrollTop = messagesContainer.scrollHeight;
-        }
-
-        async function sendMessage() {
-            const text = inputField.value.trim();
-            if (!text) return;
-            appendMessage(text, true);
-            inputField.value = '';
-            chatHistory.push({ role: "user", parts: [{ text: text }] });
-            typingIndicator.style.display = 'block';
-            messagesContainer.scrollTop = messagesContainer.scrollHeight;
-
-            const apiKey = "";
-            const apiUrl = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=' + apiKey;
-            const payload = {
-                contents: chatHistory,
-                systemInstruction: { parts: [{ text: systemPrompt }] }
-            };
-
-            try {
-                const response = await fetch(apiUrl, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
-                });
-                const result = await response.json();
-                if (result.candidates && result.candidates[0].content) {
-                    const aiResponse = result.candidates[0].content.parts[0].text;
-                    appendMessage(aiResponse, false);
-                    chatHistory.push({ role: "model", parts: [{ text: aiResponse }] });
-                } else {
-                    appendMessage("Desculpe, tive um problema ao processar a resposta.", false);
-                }
-            } catch (error) {
-                appendMessage("Erro na conexão com a Inteligência Artificial.", false);
-            } finally {
-                typingIndicator.style.display = 'none';
-                messagesContainer.scrollTop = messagesContainer.scrollHeight;
-            }
-        }
-
-        sendBtn.addEventListener('click', sendMessage);
-        inputField.addEventListener('keypress', (e) => { if (e.key === 'Enter') sendMessage(); });
-    </script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/render.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/chat.js"></script>
+  <script src="assets/js/export.js"></script>
 </body>
 </html>

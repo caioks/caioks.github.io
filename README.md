@@ -1,19 +1,16 @@
-# Caio Kellermann Sabino - Interactive Professional CV
+# caioks.github.io
 
-Repositório oficial contendo o currículo web interativo de alta performance de Caio Kellermann Sabino.
+Portfolio e currículo interativo de Caio Kellermann Sabino.
 
-## 📂 Estrutura Padrão do Repositório (GitHub Best Practices)
+- **Conteúdo:** tudo vem de `assets/js/data.js` (PT e EN). O site, o PDF, o DOCX e o chatbot leem desse arquivo, então basta editar ali.
+- **Tema claro/escuro e idioma:** botões no topo; a escolha fica salva no navegador.
+- **Exportar:** botão "Currículo" → PDF (pdfmake, texto selecionável), DOCX (docx) ou Imprimir (layout A4). As bibliotecas são baixadas do jsDelivr só no clique.
+- **Visual:** escala e base em `assets/css/tokens.css` e `base.css`, layout em `style.css`, e o tema (paleta Âmbar com Hanken Grotesk e IBM Plex Mono, claro e escuro) em `theme.css`, que sobrescreve os tokens. O modo claro é o padrão.
+- **Sem JavaScript:** o conteúdo em português é pré-renderizado no `index.html`. Depois de editar `data.js` ou `render.js`, rode `node tools/prerender.mjs`.
+- **Chatbot:** `assets/js/chat.js`, responde localmente a partir do currículo, sem servidor nem chave de API.
 
-```text
-/
-├── README.md       # Documentação principal e instruções do repositório
-└── index.html      # Página web principal contendo o currículo bilíngue (PT/EN), alternador de tema Light/Dark e Assistente de IA para recrutadores
+Rodar localmente:
+
 ```
-
-## 🚀 Como Hospedar no GitHub Pages
-
-1. Crie um novo repositório público no seu GitHub (ex: `caiosabino-cv`).
-2. Faça o upload dos arquivos `index.html` e `README.md` na **raiz** do repositório.
-3. No seu repositório, vá em **Settings** > **Pages**.
-4. Em **Build and deployment**, selecione a branch `main` (ou `master`) e a pasta `/ (root)` e clique em **Save**.
-5. Em instantes, o GitHub fornecerá o link público para o seu portfólio profissional!
+python -m http.server 5500
+```

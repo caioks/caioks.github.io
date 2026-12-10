@@ -1,0 +1,64 @@
+/* Theme: Almanac type (Hanken Grotesk, IBM Plex Mono) in the Âmbar palette: bone paper, near-black ink, one terminal amber.
+   Loaded after style.css and overrides the base tokens. */
+:root {
+  --color-paper: oklch(84% 0.012 245); --color-paper-2: oklch(81% 0.012 245); --color-paper-3: oklch(77% 0.012 245); --color-paper-hi: oklch(93.5% 0.008 245);
+  --color-ink: oklch(16% 0.020 245); --color-ink-2: oklch(24% 0.018 245); --color-muted: oklch(36% 0.016 245);
+  --color-rule: oklch(68% 0.013 240);
+  --color-accent: oklch(45% 0.180 350); --color-accent-ink: oklch(97% 0.006 245); --color-focus: oklch(46% 0.190 350);
+  --color-dot: color-mix(in oklab, var(--color-ink) 9%, transparent); --color-mark: color-mix(in oklab, var(--color-ink) 55%, transparent);
+  --font-display: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif; --font-outlier: "IBM Plex Mono", ui-monospace, monospace;
+  --radius-card: 0; --radius-pill: 2px; --shadow-sheet: 0 0 0 1px var(--color-rule);
+  --tracking-display: -0.02em; --display-weight: 600; --body-weight: 400;
+}
+:root[data-mode="dark"] {
+  --color-paper: oklch(19% 0.016 245); --color-paper-2: oklch(22% 0.016 245); --color-paper-3: oklch(26% 0.016 245); --color-paper-hi: oklch(24% 0.015 245);
+  --color-ink: oklch(93% 0.008 245); --color-ink-2: oklch(84% 0.01 245); --color-muted: oklch(70% 0.012 245);
+  --color-rule: oklch(36% 0.014 240);
+  --color-accent: oklch(72% 0.16 350); --color-accent-ink: oklch(16% 0.02 245); --color-focus: oklch(74% 0.16 350);
+  --color-dot: color-mix(in oklab, var(--color-ink) 8%, transparent); --shadow-sheet: 0 0 0 1px var(--color-rule); --body-weight: 400;
+}
+body { font-size: 1.0625rem; }
+.crop::before, .btn::after { display: none; }
+.proof::after { background-image: linear-gradient(var(--color-dot) 1px, transparent 1px), linear-gradient(90deg, var(--color-dot) 1px, transparent 1px); background-size: 32px 32px; }
+main > .section:not(.band) > .container, main > .section:not(.band) > .split { background: var(--color-paper-hi); box-shadow: var(--shadow-sheet); padding-block: var(--space-2xl); }
+.section { padding-block: var(--space-xl); }
+.num, .r-year, .j-period, kbd, .guide-label .num, .chip .num { font-family: var(--font-outlier); font-size: 0.85em; }
+.btn, .tool, .chip, .ask-pill, .nav-links a, .dl-menu button, .msg-actions button, .chat-chips button, .case-h, .r-kind, .r-status, .reach dt, .record dt, .sheet-title, .guide-label { font-family: var(--font-display); }
+.btn-primary { border-color: var(--color-accent); }
+.row, .job { border-bottom: 1px solid var(--color-rule); }
+.set, .record { border-top: 2px solid var(--color-ink); }
+.guide { background: var(--color-accent); }
+.sheet { background: var(--color-paper); }
+.band { background: var(--color-paper-2); }
+.mast { font-weight: 600; }
+
+/* Âmbar palette */
+:root {
+  --color-paper: oklch(97.4% 0.009 85); --color-paper-2: oklch(94.6% 0.012 82); --color-paper-3: oklch(91% 0.014 80); --color-paper-hi: oklch(99% 0.005 85);
+  --color-ink: oklch(19% 0.01 70); --color-ink-2: oklch(31% 0.012 70); --color-muted: oklch(45% 0.014 70); --color-rule: oklch(86% 0.014 80); --color-rule-2: color-mix(in oklab, var(--color-ink) 45%, var(--color-paper));
+  --color-accent: oklch(66% 0.15 62); --color-accent-ink: oklch(18% 0.02 60); --color-focus: oklch(55% 0.15 60);
+  --color-dot: color-mix(in oklab, var(--color-ink) 7%, transparent); --color-img-line: color-mix(in oklab, var(--color-ink) 12%, transparent);
+  --font-body: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif; --shadow-sheet: 0 0 0 1px var(--color-rule);
+}
+:root[data-mode="dark"] {
+  --color-paper: oklch(14.5% 0.006 70); --color-paper-2: oklch(18% 0.007 70); --color-paper-3: oklch(21.5% 0.008 70); --color-paper-hi: oklch(17.5% 0.007 70);
+  --color-ink: oklch(92% 0.02 80); --color-ink-2: oklch(82% 0.025 78); --color-muted: oklch(68% 0.03 75); --color-rule: oklch(29% 0.01 70); --color-rule-2: color-mix(in oklab, var(--color-ink) 40%, var(--color-paper));
+  --color-accent: oklch(79% 0.15 72); --color-accent-ink: oklch(15% 0.01 70); --color-focus: oklch(79% 0.15 72);
+  --color-dot: color-mix(in oklab, var(--color-ink) 6%, transparent); --color-img-line: color-mix(in oklab, var(--color-ink) 14%, transparent); --body-weight: 400;
+}
+main > .section:not(.band) > .container { background: none; box-shadow: none; padding-block: 0; }
+.section { padding-block: var(--section-gap-s); }
+.band { background: var(--color-paper-2); }
+.sheet { background: var(--color-paper-hi); }
+.hero-line { font-family: var(--font-outlier); font-size: var(--text-md); letter-spacing: 0; color: var(--color-ink-2); }
+.proof::after { display: none; }
+.r-year, .j-period, .case-h, .sheet-title, .tl-ev span, .chip .num { font-family: var(--font-outlier); }
+.tl-ev span, .case-h { font-size: var(--text-xs); }
+
+/* Print always uses the light paper. */
+@media print {
+  :root, :root[data-mode="dark"] {
+    --color-paper: oklch(99% 0.005 85); --color-paper-hi: oklch(99% 0.005 85); --color-ink: oklch(19% 0.01 70); --color-ink-2: oklch(31% 0.012 70);
+    --color-rule: oklch(86% 0.014 80); --color-accent: oklch(66% 0.15 62);
+  }
+}
